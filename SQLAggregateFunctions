@@ -1,0 +1,7 @@
+/*    Aggregate functions: Column-level functions
+        the function act on the column and produce a single value        in SQL, 5 functions: sum(), min(), max(), avg(), count()    Row-level functions:       
+the function that produces output for every row.        ex. year(orderdate)*/
+SELECT p.ListPricefrom SalesLT.Product p
+
+SELECT SUM(p.ListPrice) as TotalListPrice, MIN(p.ListPrice) as Minimum_Price, MAX(p.ListPrice) Max_Price,AVG(p.ListPrice) Avg_Price, COUNT(*) Total_Rowsfrom SalesLT.Product p------ count(): count the data values: 295SELECT count(p.ProductID) TotalRowsInProdIDfrom SalesLT.Product p-- 245 rows: count() ignores NULL-- aggregate functions considers the "cells with data values only"SELECT count(p.Color) TotalRowsInColor, count(p.ProductID) TotalRowsInProdIDfrom SalesLT.Product p-- sum(), avg(): applied on numeric fieldsSELECT SUM(p.[Size])from SalesLT.Product p-- min, max, count: applied on any columnSELECT p.Namefrom SalesLT.Product pSELECT min(p.Name), MAX(p.Name)from SalesLT.Product pSELECT sod.OrderDatefrom SalesLT.SalesOrderHeader sodSELECT min(sod.OrderDate) -- oldest date 2008-01-01,max(sod.OrderDate) -- recent: 2008-06-01from SalesLT.SalesOrderHeader sod-- Group By clause-- used to group the data logically-- to use aggregate functions on group-- group by clause should group the data basis on column/field in the table
+SELECT p.Color, count(p.Color) --3from SalesLT.Product p -- 1Group By p.Color -- 2
